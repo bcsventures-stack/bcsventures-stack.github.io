@@ -1,11 +1,744 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>BCS Ventures</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCS Ventures – Digital Solutions & Templates</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #090f24;
+      --accent: #4f46e5;
+      --accent-soft: #312e81;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --card-bg: #0b1022;
+      --border: #1f2937;
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827, #020617 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Header / Nav */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0%, #a855f7, #4f46e5 55%, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.7);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 18px;
+    }
+
+    .logo-text span:last-child {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: var(--accent-soft);
+      color: var(--text-main);
+      background: rgba(79, 70, 229, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .hero-main {
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #020617, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.75);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-title {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #a855f7, #4f46e5, #0ea5e9);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      max-width: 460px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      border-radius: 999px;
+      border: none;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 16px 35px rgba(79, 70, 229, 0.6);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    /* Hero side card */
+    .hero-side {
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top, #111827, #020617);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #fbbf24;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.9);
+    }
+
+    .side-title {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .side-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .metric-card {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-label {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .metric-value {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 26px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 16px;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.7);
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .card-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 800px) {
+      .pricing-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pricing-main {
+      background: linear-gradient(145deg, #111827, #020617);
+      border-radius: 22px;
+      border: 1px solid rgba(79, 70, 229, 0.7);
+      padding: 18px 18px 14px;
+      box-shadow: 0 20px 40px rgba(55, 65, 81, 0.8);
+    }
+
+    .pricing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .price span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .pricing-badge {
+      font-size: 11px;
+      color: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 10px 0 12px;
+      padding: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .bullet {
+      margin-top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .pricing-side {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pricing-side strong {
+      color: var(--text-main);
+    }
+
+    /* Contact */
+    .contact-box {
+      margin-top: 10px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 14px 14px 12px;
+      font-size: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .contact-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .contact-box div span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(31, 41, 55, 0.8);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    a.link {
+      color: #818cf8;
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    a.link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-<h1>Welcome to BCS Ventures</h1>
-<p>Your website is successfully hosted on GitHub Pages!</p>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-mark">B</div>
+        <div class="logo-text">
+          <span>BCS Ventures</span>
+          <span>Digital products · Compliance · Supply chain</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#solutions">Solutions</a>
+        <a href="#products">Products</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-main">
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            Ready-to-use digital systems for modern businesses
+          </div>
+          <h1 class="hero-title">
+            Build <span>compliance & supply chain</span> workflows without a large team.
+          </h1>
+          <p class="hero-subtitle">
+            BCS Ventures creates plug-and-play templates, dashboards and systems so founders, MSMEs and consultants can launch faster, stay compliant and focus on growth.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary">View flagship product</button>
+            <button class="btn-ghost">Explore template library</button>
+          </div>
+          <div class="hero-meta">
+            <span><span class="hero-meta-dot"></span> Designed in India, made for global teams</span>
+            <span><span class="hero-meta-dot"></span> Ideal for EU & international markets</span>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="pill">
+            <div class="pill-dot"></div>
+            Early access · GCS Hub
+          </div>
+          <h2 class="side-title">Green Core Solutions Hub (GCS Hub)</h2>
+          <p class="side-desc">
+            A curated stack of sustainability & compliance tools – CSRD report templates, taxonomy mapping sheets and supply-chain checklists.
+          </p>
+
+          <div class="metric-card">
+            <div class="metric">
+              <div class="metric-label">Focus areas</div>
+              <div class="metric-value">CSRD · ESG · Supply chain</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Ideal for</div>
+              <div class="metric-value">Consultants & MSMEs</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Format</div>
+              <div class="metric-value">Notion · Excel · PDF</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Launch region</div>
+              <div class="metric-value">EU & global</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Solutions -->
+      <section id="solutions">
+        <p class="section-label">What we do</p>
+        <h2 class="section-heading">Systems and templates for complex workflows.</h2>
+        <p class="section-text">
+          Instead of starting from a blank page, use opinionated templates built from real regulations and business use-cases. Every asset is designed to be practical, editable and implementation-ready.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-tag">Compliance</div>
+            <h3 class="card-title">CSRD & sustainability reporting kits</h3>
+            <p class="card-text">
+              Structured report outlines, disclosure checklists and data-collection sheets aligned with ESRS & EU expectations – ready to adapt for your clients.
+            </p>
+            <p class="card-meta">Best for: EU-focused consultants, boutique firms, internal teams.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Supply chain</div>
+            <h3 class="card-title">Sustainable supply chain playbooks</h3>
+            <p class="card-text">
+              Step-by-step workflows, vendor scorecards and risk-mapping tools to bring transparency to sourcing, logistics and operations.
+            </p>
+            <p class="card-meta">Formats: Excel, Notion, lightweight docs.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Templates</div>
+            <h3 class="card-title">Client-ready presentation & document packs</h3>
+            <p class="card-text">
+              Branded-ready slides, proposals and one-pagers you can customise with your logo and pricing and share with prospects in minutes.
+            </p>
+            <p class="card-meta">Reuse across multiple clients and industries.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section id="products">
+        <p class="section-label">Flagship products</p>
+        <h2 class="section-heading">Start with the core stack, expand as you grow.</h2>
+        <p class="section-text">
+          Below is a draft overview. You can later connect each product to a Paddle checkout link or a detailed product page.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-tag">GCS Hub</div>
+            <h3 class="card-title">CSRD Launch Kit</h3>
+            <p class="card-text">
+              A complete starter system to understand CSRD scope, collect data and structure your first sustainability report.
+            </p>
+            <p class="card-meta">Includes: report outline, data map, checklist, client questionnaire.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Playbook</div>
+            <h3 class="card-title">Sustainable Supply Chain Blueprint</h3>
+            <p class="card-text">
+              Practical framework to map suppliers, track risks and design greener logistics and procurement strategies.
+            </p>
+            <p class="card-meta">Ideal for: MSMEs & growing export-oriented businesses.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Templates</div>
+            <h3 class="card-title">Consulting Essentials Pack</h3>
+            <p class="card-text">
+              Proposal, SOW, project tracker and review templates created for sustainability and supply chain consultants.
+            </p>
+            <p class="card-meta">Use with: freelance work, boutique firm or in-house team.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing">
+        <p class="section-label">Pricing idea (you can change later)</p>
+        <h2 class="section-heading">Simple, transparent, one-time pricing for digital products.</h2>
+
+        <div class="pricing-wrapper">
+          <div class="pricing-main">
+            <div class="pricing-header">
+              <div>
+                <div class="section-label" style="margin-bottom:4px;">Starter bundle</div>
+                <div class="price">€97<span> one-time</span></div>
+              </div>
+              <div class="pricing-badge">Great for first 3–5 clients</div>
+            </div>
+
+            <p class="section-text" style="margin-bottom:8px;">
+              A focused selection of templates and tools to kickstart your sustainability or supply chain projects.
+            </p>
+
+            <ul class="feature-list">
+              <li><div class="bullet"></div>CSRD Launch Kit – core templates & checklists</li>
+              <li><div class="bullet"></div>Sustainable Supply Chain Blueprint – supplier & risk tools</li>
+              <li><div class="bullet"></div>Consulting Essentials Pack – proposals, SoW, trackers</li>
+              <li><div class="bullet"></div>Free updates for the first year</li>
+            </ul>
+
+            <!-- Later we will replace this button with Paddle checkout -->
+            <button class="btn-primary btn-full">Pre-launch – join interest list</button>
+          </div>
+
+          <aside class="pricing-side">
+            <strong>How this will work with Paddle</strong>
+            <p style="margin-top:6px;">
+              When you are ready to start selling, this button can open a Paddle checkout popup or payment link.
+              For now, you can connect it to a simple form or email address to collect interest.
+            </p>
+            <p style="margin-top:8px;">
+              You can create different bundles and regional pricing later – the layout is already designed for it.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <p class="section-label">Contact</p>
+        <h2 class="section-heading">Let’s build something useful together.</h2>
+        <p class="section-text">
+          Share a short note about your project, the region you serve and the type of templates or systems you are looking for.
+          We’ll respond with a simple next step – no spam, no pressure.
+        </p>
+
+        <div class="contact-box">
+          <div>
+            <span>Email</span>
+            <!-- Replace this with your future custom email when ready -->
+            <strong>your.email@bcsventures.in</strong>
+          </div>
+          <div>
+            <span>Working with</span>
+            <strong>Consultants · MSMEs · early-stage founders</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> BCS Ventures. All rights reserved.</span>
+      <span>Built on GitHub Pages.</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
